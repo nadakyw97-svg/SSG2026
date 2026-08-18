@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>신세계리테일랩 프로모션 웹 체크리스트</title>
+  <!-- Google Fonts & FontAwesome CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================
+       1. DESIGN TOKENS & CSS VARIABLES
+       ========================================== */
+    :root {
+      /* Brand Colors */
+      --primary-900: #0f172a;
+      --primary-800: #1e3a8a;
+      --primary-700: #1d4ed8;
+      --primary-600: #2563eb;
+      --primary-500: #3b82f6;
+      --primary-100: #dbeafe;
+      --primary-50: #eff6ff;
+
+      /* Accent / Status Colors */
+      --success: #10b981;
+      --success-dark: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-dark: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #ef4444;
+      --danger-dark: #dc2626;
+      --danger-bg: #fef2f2;
+
+      /* Neutral Surface Colors */
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --border-color: #e2e8f0;
+      --border-focus: #93c5fd;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+
+      /* Radius & Shadows */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.12);
+      
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Base Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* ==========================================
+       2. HEADER & BRANDING
+       ========================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-900) 0%, var(--primary-800) 100%);
+      color: white;
+      padding: 1.5rem 2rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-title i {
+      font-size: 1.8rem;
+      color: #60a5fa;
+    }
+
+    .brand-title h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.825rem;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-danger-outline {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-primary {
+      background: var(--primary-600);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-700);
+    }
+
+    /* ==========================================
+       3. TOP COMPLIANCE BANNER
+       ========================================== */
+    .compliance-banner {
+      background: var(--danger-bg);
+      border-bottom: 1px solid #fecaca;
+      padding: 0.75rem 1.5rem;
+      color: var(--danger-dark);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .compliance-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .prohibitions-list {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .prohibition-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.825rem;
+    }
+
+    /* ==========================================
+       4. MAIN CONTAINER & DASHBOARD KPI
+       ========================================== */
+    .main-container {
+      max-width: 1280px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .icon-blue { background: var(--primary-100); color: var(--primary-700); }
+    .icon-green { background: var(--success-bg); color: var(--success-dark); }
+    .icon-orange { background: var(--warning-bg); color: var(--warning-dark); }
+
+    .countdown-display {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+
+    .countdown-box {
+      background: var(--primary-900);
+      color: white;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      min-width: 42px;
+      text-align: center;
+    }
+
+    .countdown-unit {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-600) 0%, var(--success) 100%);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Store Mini Progress Bars */
+    .store-progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .store-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .mini-progress-bg {
+      width: 50%;
+      height: 6px;
+      background: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-progress-fill {
+      height: 100%;
+      background: var(--primary-600);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Category Badges Grid */
+    .category-badges-grid {
+      display: grid;
+      grid-template-columns: repeat( auto-fill, minmax(110px, 1fr) );
+      gap: 0.5rem;
+    }
+
+    .cat-badge-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.6rem;
+      text-align: center;
+    }
+
+    .cat-badge-name {
+      font-size: 0.725rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cat-badge-val {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ==========================================
+       5. TAB NAVIGATION
+       ========================================== */
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 1.5rem;
+      background: var(--bg-surface);
+      padding: 0.5rem 0.5rem 0;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+
+    .tab-btn {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--primary-600);
+    }
+
+    .tab-btn.active {
+      color: var(--primary-600);
+      border-bottom-color: var(--primary-600);
+      background: var(--primary-50);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ==========================================
+       6. CHECKLIST TAB CONTENT
+       ========================================== */
+    .filter-controls {
+      background: var(--bg-surface);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem 0.55rem 2.25rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .select-control {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      background-color: white;
+      color: var(--text-main);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .check-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .check-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .check-card.completed {
+      background-color: #f8fafc;
+      border-left: 4px solid var(--success);
+    }
+
+    .check-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .custom-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-top: 2px;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .check-card.completed .custom-checkbox {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .check-card-body {
+      flex: 1;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-title {
+      font-size: 0.975rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .check-card.completed .card-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+    }
+
+    /* Badges */
+    .badge {
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.725rem;
+    }
+
+    .badge-store { background: #e0f2fe; color: #0369a1; }
+    .badge-cat { background: #f1f5f9; color: #475569; }
+    
+    .badge-due { background: #fef3c7; color: #b45309; }
+    .badge-due.imminent { background: #ffedd5; color: #c2410c; }
+    .badge-due.delayed { background: #fee2e2; color: #b91c1c; }
+    .badge-due.done { background: #d1fae5; color: #047857; }
+
+    .assignee-tag {
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Note Input Area */
+    .card-note-box {
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-note-input {
+      flex: 1;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      outline: none;
+      background: #fafafa;
+    }
+
+    .card-note-input:focus {
+      background: white;
+      border-color: var(--primary-600);
+    }
+
+    /* ==========================================
+       7. PROMOTION SIMULATOR TAB CONTENT
+       ========================================== */
+    .simulator-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .simulator-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sku-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .sku-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .sku-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.7rem;
+      background: var(--primary-50);
+      color: var(--primary-700);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .sku-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .sku-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-800);
+      margin-bottom: 1rem;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-body);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      border: none;
+      background: white;
+      color: var(--text-main);
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .qty-btn:hover {
+      background: var(--primary-100);
+      color: var(--primary-700);
+    }
+
+    .qty-val {
+      font-weight: 700;
+      width: 40px;
+      text-align: center;
+      border: none;
+      background: transparent;
+      font-size: 0.9rem;
+    }
+
+    /* Cart Summary Box */
+    .cart-summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 90px;
+    }
+
+    .summary-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .summary-row.total {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      border-top: 1px dashed var(--border-color);
+      padding-top: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .discount-highlight {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .promo-alert-box {
+      background: var(--warning-bg);
+      border: 1px solid #fde68a;
+      color: var(--warning-dark);
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.825rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .promo-applied-box {
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--success-dark);
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.825rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       8. RISK & FAQ TAB CONTENT
+       ========================================== */
+    .risk-section {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .risk-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--danger-dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .prohibition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .prohibition-card {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .prohibition-card h4 {
+      font-size: 0.925rem;
+      color: var(--danger-dark);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .prohibition-card p {
+      font-size: 0.825rem;
+      color: #991b1b;
+    }
+
+    /* FAQ Accordion */
+    .faq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      transition: var(--transition);
+    }
+
+    .faq-question:hover {
+      background: var(--bg-body);
+    }
+
+    .faq-answer {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0, 1, 0, 1);
+      background: #f8fafc;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      border-top: 1px solid transparent;
+    }
+
+    .faq-item.open .faq-answer {
+      padding: 1rem 1.25rem;
+      max-height: 500px;
+      border-top-color: var(--border-color);
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================
+       9. MODAL & UTILITY
+       ========================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: var(--radius-md);
+      max-width: 440px;
+      width: 90%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state i {
+      font-size: 2.5rem;
+      color: var(--text-light);
+      margin-bottom: 0.75rem;
+    }
+
+    /* ==========================================
+       10. PRINT OPTIMIZATION (@media print)
+       ========================================== */
+    @media print {
+      body {
+        background: white;
+        color: black;
+        padding: 0;
+      }
+
+      .app-header,
+      .compliance-banner,
+      .nav-tabs,
+      .filter-controls,
+      .header-actions,
+      .card-note-box,
+      .btn,
+      .simulator-layout,
+      .faq-container {
+        display: none !important;
+      }
+
+      .tab-content {
+        display: block !important;
+      }
+
+      .main-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .check-card {
+        border: 1px solid #ccc !important;
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+
+      .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #000;
+      }
+
+      .print-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .print-header p {
+        font-size: 0.85rem;
+        color: #555;
+      }
+    }
+
+    .print-header {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRINT ONLY HEADER -->
+  <div class="print-header">
+    <h1>[신세계리테일랩] 프로모션 현장 점검 체크리스트 보고서</h1>
+    <p>행사명: 냉장 간편식 6종 10% 할인 프로모션 | 출력일자: <span id="printDate"></span></p>
+  </div>
+
+  <!-- APP HEADER -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-title">
+        <i class="fa-solid fa-store"></i>
+        <div>
+          <h1>신세계리테일랩 프로모션 웹 체크리스트</h1>
+          <div class="brand-subtitle">냉장 간편식 6종 10% 할인 (2026.09.04 ~ 09.10)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" id="btnPrint" title="보고서 인쇄">
+          <i class="fa-solid fa-print"></i> 인쇄 모드
+        </button>
+        <button class="btn btn-danger-outline" id="btnResetModal" title="초기화">
+          <i class="fa-solid fa-rotate-right"></i> 데이터 초기화
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOP COMPLIANCE BANNER -->
+  <div class="compliance-banner">
+    <div class="compliance-container">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>[현장 필수 준수] 4대 엄격 금지 수칙</span>
+      </div>
+      <div class="prohibitions-list">
+        <div class="prohibition-item">🚫 ① 가격 임의 변경 금지</div>
+        <div class="prohibition-item">🚫 ② 고객 보상 임의 약속 금지</div>
+        <div class="prohibition-item">🚫 ③ 외부 메일 자동 발송 금지</div>
+        <div class="prohibition-item">🚫 ④ 기록 삭제 금지</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="main-container">
+
+    <!-- KPI DASHBOARD -->
+    <section class="dashboard-grid">
+      <!-- Card 1: D-Day Timer -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>행사 런칭 카운트다운</span>
+          <div class="kpi-icon icon-blue"><i class="fa-solid fa-clock"></i></div>
+        </div>
+        <div>
+          <div class="countdown-display" id="countdownBox">
+            <span class="countdown-box" id="cdDays">00</span><span class="countdown-unit">일</span>
+            <span class="countdown-box" id="cdHours">00</span><span class="countdown-unit">시</span>
+            <span class="countdown-box" id="cdMins">00</span><span class="countdown-unit">분</span>
+            <span class="countdown-box" id="cdSecs">00</span><span class="countdown-unit">초</span>
+          </div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+            목표일시: 2026년 9월 4일 09:00 (KST)
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Overall Progress -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>전체 점검 달성률</span>
+          <div class="kpi-icon icon-green"><i class="fa-solid fa-chart-line"></i></div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span style="font-size: 1.6rem; font-weight: 800; color: var(--primary-900);" id="overallPct">0%</span>
+            <span style="font-size: 0.825rem; color: var(--text-muted);" id="overallCount">0 / 0 항목</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="overallBar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Store Progress -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>점포별 준비 완료율</span>
+          <div class="kpi-icon icon-orange"><i class="fa-solid fa-shop"></i></div>
+        </div>
+        <div class="store-progress-list" id="storeProgressContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Card 4: Category Summary -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>영역별 현황</span>
+          <div class="kpi-icon icon-blue"><i class="fa-solid fa-layer-group"></i></div>
+        </div>
+        <div class="category-badges-grid" id="categoryBadgesContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tabChecklist">
+        <i class="fa-solid fa-list-check"></i> 점검 체크리스트
+      </button>
+      <button class="tab-btn" data-tab="tabSimulator">
+        <i class="fa-solid fa-calculator"></i> 10% 할인 시뮬레이터
+      </button>
+      <button class="tab-btn" data-tab="tabRiskFaq">
+        <i class="fa-solid fa-shield-halved"></i> 리스크 & FAQ 가이드
+      </button>
+    </nav>
+
+    <!-- TAB 1: CHECKLIST -->
+    <section id="tabChecklist" class="tab-content active">
+      <!-- Filters -->
+      <div class="filter-controls">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" class="search-input" placeholder="체크리스트 항목, 담당자 검색...">
+        </div>
+        <div class="filter-group">
+          <select id="filterStatus" class="select-control">
+            <option value="ALL">상태: 전체 보기</option>
+            <option value="TODO">미완료 항목만</option>
+            <option value="DONE">완료 항목만</option>
+          </select>
+          <select id="filterStore" class="select-control">
+            <option value="ALL">점포: 전체 (공통 포함)</option>
+            <option value="공통">공통 항목</option>
+            <option value="센트럴점">센트럴점</option>
+            <option value="리버점">리버점</option>
+            <option value="파크점">파크점</option>
+          </select>
+          <select id="filterCategory" class="select-control">
+            <option value="ALL">카테고리: 전체</option>
+            <option value="VMD">VMD</option>
+            <option value="물류">물류</option>
+            <option value="인력">인력</option>
+            <option value="시스템">시스템</option>
+            <option value="예산">예산</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Checklist Items Container -->
+      <div class="checklist-list" id="checklistContainer">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- TAB 2: SIMULATOR -->
+    <section id="tabSimulator" class="tab-content">
+      <div class="simulator-layout">
+        <!-- SKU Grid -->
+        <div>
+          <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem;">
+            <i class="fa-solid fa-box-open" style="color: var(--primary-600);"></i> 프로모션 대상 6종 상품
+          </h3>
+          <div class="sku-grid" id="skuGridContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Cart Summary Panel -->
+        <div>
+          <div class="cart-summary-card">
+            <div class="summary-title">
+              <span>계산 결과 요약</span>
+              <button class="btn btn-light" id="btnResetCart" style="color: var(--text-muted); padding: 0.2rem 0.5rem; font-size: 0.75rem;">
+                수량 초기화
+              </button>
+            </div>
+
+            <!-- Discount Status Banner -->
+            <div id="promoAlertContainer">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <div class="summary-row">
+              <span>총 구매 수량</span>
+              <span id="summaryTotalQty">0 개</span>
+            </div>
+            <div class="summary-row">
+              <span>정상가 합계</span>
+              <span id="summaryOriginalPrice">0 원</span>
+            </div>
+            <div class="summary-row">
+              <span>할인 적용 혜택 (10%)</span>
+              <span class="discount-highlight" id="summaryDiscountPrice">-0 원</span>
+            </div>
+            <div class="summary-row total">
+              <span>최종 결제 금액</span>
+              <span style="color: var(--primary-800);" id="summaryFinalPrice">0 원</span>
+            </div>
+
+            <div style="font-size: 0.775rem; color: var(--text-muted); margin-top: 1rem; background: var(--bg-body); padding: 0.75rem; border-radius: 6px;">
+              💡 <strong>현장 팁</strong>: 6종 냉장 간편식 중 <strong>종류 상관없이 2개 이상 구매 시</strong> 전 품목 10% 할인이 즉시 자동 적용됩니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RISK & FAQ -->
+    <section id="tabRiskFaq" class="tab-content">
+      <!-- Risk Prohibitions Panel -->
+      <div class="risk-section">
+        <div class="risk-title">
+          <i class="fa-solid fa-ban"></i> 현장 운영 4대 엄격 금지 사항
+        </div>
+        <div class="prohibition-grid">
+          <div class="prohibition-card">
+            <h4>🚫 1. 가격 임의 변경 금지</h4>
+            <p>POS 시스템 등록 가격 외에 매장 수기 가격표 부착이나 임의 할인을 절대 금지합니다.</p>
+          </div>
+          <div class="prohibition-card">
+            <h4>🚫 2. 고객 보상 임의 약속 금지</h4>
+            <p>결품 또는 시스템 오류 시 매장 직원의 임의 상품 제공이나 상품권 보상을 금지합니다.</p>
+          </div>
+          <div class="prohibition-card">
+            <h4>🚫 3. 외부 메일 자동 발송 금지</h4>
+            <p>점포별 일일 실적 및 내부 모니터링 자료의 개인 메일/외부 전송을 엄금합니다.</p>
+          </div>
+          <div class="prohibition-card">
+            <h4>🚫 4. 파일 및 기록 삭제 금지</h4>
+            <p>점포별 현장 점검 기록, 메모 및 POS 결제 로그를 임의 수정/삭제하지 마십시오.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div style="margin-bottom: 1.5rem;">
+        <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem;">
+          <i class="fa-solid fa-circle-question" style="color: var(--primary-600);"></i> 현장 대응 FAQ Top 5
+        </h3>
+        <div class="faq-container" id="faqContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONFIRM RESET MODAL -->
+  <div class="modal-overlay" id="resetModal">
+    <div class="modal-card">
+      <div class="modal-title">데이터 초기화 확인</div>
+      <div class="modal-body">
+        체크리스트 수행 상태, 점포별 메모, 시뮬레이터 입력 데이터가 모두 초기 설정값으로 리셋됩니다. 계속하시겠습니까?
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-light" id="btnCancelReset" style="color: var(--text-main);">취소</button>
+        <button class="btn btn-primary" id="btnConfirmReset" style="background: var(--danger);">초기화 실행</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APP LOGIC -->
+  <script>
+    /* ==========================================
+       1. INITIAL MASTER DATA (PRD Specification)
+       ========================================== */
+    const INITIAL_CHECKLIST = [
+      {
+        id: "chk-01",
+        category: "VMD",
+        store: "센트럴점",
+        title: "센트럴점 진열 위치 및 엔드매대 배정",
+        desc: "직장인 점심/퇴근 동선에 맞춰 덮밥/샐러드 중심 골든존 배치",
+        dueDate: "2026-08-21",
+        assignee: "VMD팀 / 센트럴점장",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-02",
+        category: "VMD",
+        store: "리버점",
+        title: "리버점 진열 위치 및 아일랜드 쇼케이스 배정",
+        desc: "주거단지 특성에 맞춘 파스타/밀키트 중심 패밀리존 구성",
+        dueDate: "2026-08-21",
+        assignee: "VMD팀 / 리버점장",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-03",
+        category: "VMD",
+        store: "파크점",
+        title: "파크점 대형 쇼케이스 6종 풀 라인업 진열",
+        desc: "복합몰 주말 가족 고객을 위한 6종 집중 아일랜드 매대 구성",
+        dueDate: "2026-08-21",
+        assignee: "VMD팀 / 파크점장",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-04",
+        category: "물류",
+        store: "공통",
+        title: "협력사 6종 공급 가능량 확인 및 납품일정 조율",
+        desc: "행사 기간 일일 생산량 및 콜드체인(0~5℃) 배송 스케줄 점검",
+        dueDate: "2026-08-22",
+        assignee: "상품본부 MD",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-05",
+        category: "물류",
+        store: "공통",
+        title: "3개 점포 1차 발주 확정 (평시 대비 180% + 안전재고 30%)",
+        desc: "점포별 상권 특성 반영 차등 발주 및 잔여 유통기한 60% 이상 입고 기준 수립",
+        dueDate: "2026-08-25",
+        assignee: "상품본부 MD",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-06",
+        category: "인력",
+        store: "공통",
+        title: "피크타임 안내 직원 및 캐셔 순환 근무표 작성",
+        desc: "점심(11:30~13:30), 저녁(17:30~20:00) 결제 지원 인력 배치",
+        dueDate: "2026-08-27",
+        assignee: "점포지원팀",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-07",
+        category: "물류",
+        store: "공통",
+        title: "결품 발생 시 익일 오전 07:00 긴급 납품 Hot-line 구축",
+        desc: "14:00 이전 결품 위험 감지 시 협력사 긴급 출하 프로세스 가동",
+        dueDate: "2026-08-28",
+        assignee: "물류운영팀",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-08",
+        category: "시스템",
+        store: "공통",
+        title: "POS 마스터 6종 SKU 등록 및 2개 이상 10% 자동할인 로직 등록",
+        desc: "동일/교차 무관 2개 이상 구매 시 전액 10% 즉시 할인 룰 적용",
+        dueDate: "2026-09-01",
+        assignee: "IT운영팀",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-09",
+        category: "VMD",
+        store: "공통",
+        title: "본사 표준 쇼카드, 와블러, X배너 출력 및 점포 배포 완료",
+        desc: "정상가 및 2개 구매 시 혜택가 병기된 표준 홍보물 부착",
+        dueDate: "2026-09-02",
+        assignee: "VMD팀",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-10",
+        category: "시스템",
+        store: "공통",
+        title: "POS 사전 결제 시뮬레이션 테스트 (단품/교차/다수 구매)",
+        desc: "영수증 할인 분리 표기 및 포인트/제휴카드 중복 적용 테스트",
+        dueDate: "2026-09-03",
+        assignee: "IT운영팀 / 점포 매니저",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-11",
+        category: "인력",
+        store: "공통",
+        title: "현장 직원 및 캐셔 대상 5대 응대 매뉴얼 & FAQ 교육 완료",
+        desc: "교차구매 권유, 결품 응대, 부분 환불 기준, 4대 금지사항 교육",
+        dueDate: "2026-09-03",
+        assignee: "각 점포 매니저",
+        completed: false,
+        note: ""
+      },
+      {
+        id: "chk-12",
+        category: "예산",
+        store: "공통",
+        title: "총 예산 8,000,000원 한도 내 일일 소진 트래킹 체계 점검",
+        desc: "75%(600만원) 도달 시 조기 경보 알림 체계 구축",
+        dueDate: "2026-09-03",
+        assignee: "마케팅기획팀",
+        completed: false,
+        note: ""
+      }
+    ];
+
+    const SKU_MASTER = [
+      { id: "SKU-2601", name: "리얼 직화 불고기 덮밥 (380g)", price: 6900, category: "오피스 인기" },
+      { id: "SKU-2602", name: "트러플 크림 파스타 (350g)", price: 7500, category: "주거/여성 선호" },
+      { id: "SKU-2603", name: "매콤 바질 떡볶이 (420g)", price: 5800, category: "MZ세대 타깃" },
+      { id: "SKU-2604", name: "수비드 닭가슴살 샐러드볼 (290g)", price: 6500, category: "헬시/다이어트" },
+      { id: "SKU-2605", name: "정통 우삼겹 된장찌개밀키트 (450g)", price: 8200, category: "패밀리 저녁" },
+      { id: "SKU-2606", name: "일식 데리야끼 치킨마요동 (360g)", price: 6200, category: "든든한 한끼" }
+    ];
+
+    const FAQ_DATA = [
+      {
+        q: "Q1. 6종 상품 중 서로 다른 상품을 교차 구매해도 10% 할인이 되나요?",
+        a: "네, 가능합니다! 동일 상품 2개가 아니더라도 6종 프로모션 대상 SKU 중 어떤 조합이든 2개 이상 구매 시 전체 금액에서 10% 할인이 즉시 자동 적용됩니다."
+      },
+      {
+        q: "Q2. 3개 이상 구매 시 할인율이 더 늘어나나요?",
+        a: "이번 다다익선 프로모션의 기본 혜택은 2개 이상 구매 시 일괄 10% 할인 적용입니다. 3개, 4개 구매 시에도 전체 구매액의 10% 할인이 동일하게 적용됩니다."
+      },
+      {
+        q: "Q3. 신세계 신용카드 할인이나 신세계포인트 적립과 중복 적용이 되나요?",
+        a: "네, 행사 10% 할인은 POS 상에서 '행사 할인'으로 먼저 차감되며, 차감된 최종 결제 금액에 대해 신세계포인트 적립 및 제휴카드 추가 청구할인이 정상 중복 적용됩니다."
+      },
+      {
+        q: "Q4. 2개를 구매하여 10% 할인을 받은 후, 1개만 영수증 부분 환불이 가능한가요?",
+        a: "부분 환불 시 잔여 수량이 1개가 되면 10% 할인 조건(2개 이상)이 충족되지 않으므로, 기존 10% 할인 혜택이 취소되고 정상가 기준으로 재정산됩니다."
+      },
+      {
+        q: "Q5. 매장 일시 결품 발생 시 타 점포 재고 이관이나 예약 구매가 가능한가요?",
+        a: "당일 결품 발생 시 즉시 물류 Hot-line을 통해 익일 07:00 긴급 납품 조치하며, 고객에게는 익일 입고 예정 시각 안내 및 결품 응대 매뉴얼에 따라 안내해 주시기 바랍니다."
+      }
+    ];
+
+    /* ==========================================
+       2. STATE MANAGEMENT & LOCALSTORAGE
+       ========================================== */
+    const STORAGE_KEY = "shinsegae_promo_checklist_v1";
+
+    let state = {
+      checklist: [],
+      cart: {} // skuId: quantity
+    };
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+        } catch (e) {
+          console.error("Failed to parse saved state", e);
+          initDefaultState();
+        }
+      } else {
+        initDefaultState();
+      }
+    }
+
+    function initDefaultState() {
+      state.checklist = JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
+      state.cart = {};
+      SKU_MASTER.forEach(sku => {
+        state.cart[sku.id] = 0;
+      });
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    /* ==========================================
+       3. DOM ELEMENTS
+       ========================================== */
+    const countdownBox = document.getElementById("countdownBox");
+    const cdDays = document.getElementById("cdDays");
+    const cdHours = document.getElementById("cdHours");
+    const cdMins = document.getElementById("cdMins");
+    const cdSecs = document.getElementById("cdSecs");
+
+    const overallPct = document.getElementById("overallPct");
+    const overallCount = document.getElementById("overallCount");
+    const overallBar = document.getElementById("overallBar");
+
+    const storeProgressContainer = document.getElementById("storeProgressContainer");
+    const categoryBadgesContainer = document.getElementById("categoryBadgesContainer");
+
+    const searchInput = document.getElementById("searchInput");
+    const filterStatus = document.getElementById("filterStatus");
+    const filterStore = document.getElementById("filterStore");
+    const filterCategory = document.getElementById("filterCategory");
+    const checklistContainer = document.getElementById("checklistContainer");
+
+    const skuGridContainer = document.getElementById("skuGridContainer");
+    const summaryTotalQty = document.getElementById("summaryTotalQty");
+    const summaryOriginalPrice = document.getElementById("summaryOriginalPrice");
+    const summaryDiscountPrice = document.getElementById("summaryDiscountPrice");
+    const summaryFinalPrice = document.getElementById("summaryFinalPrice");
+    const promoAlertContainer = document.getElementById("promoAlertContainer");
+
+    const faqContainer = document.getElementById("faqContainer");
+    const resetModal = document.getElementById("resetModal");
+
+    /* ==========================================
+       4. D-DAY COUNTDOWN TIMER
+       ========================================== */
+    // Target Date: 2026-09-04 09:00:00 KST
+    const TARGET_DATE = new Date("2026-09-04T09:00:00+09:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = TARGET_DATE - now;
+
+      if (diff <= 0) {
+        cdDays.innerText = "00";
+        cdHours.innerText = "00";
+        cdMins.innerText = "00";
+        cdSecs.innerText = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      cdDays.innerText = String(days).padStart(2, "0");
+      cdHours.innerText = String(hours).padStart(2, "0");
+      cdMins.innerText = String(mins).padStart(2, "0");
+      cdSecs.innerText = String(secs).padStart(2, "0");
+    }
+
+    setInterval(updateCountdown, 1000);
+
+    /* ==========================================
+       5. RENDER DASHBOARD KPI
+       ========================================== */
+    function renderKPI() {
+      const total = state.checklist.length;
+      const completed = state.checklist.filter(item => item.completed).length;
+      const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      overallPct.innerText = `${pct}%`;
+      overallCount.innerText = `${completed} / ${total} 항목 완료`;
+      overallBar.style.width = `${pct}%`;
+
+      // Store Mini Progress
+      const stores = ["센트럴점", "리버점", "파크점"];
+      storeProgressContainer.innerHTML = stores.map(store => {
+        // Items applicable to store + common
+        const storeItems = state.checklist.filter(item => item.store === store || item.store === "공통");
+        const storeDone = storeItems.filter(item => item.completed).length;
+        const storePct = storeItems.length === 0 ? 0 : Math.round((storeDone / storeItems.length) * 100);
+
+        return `
+          <div class="store-item-row">
+            <span style="font-weight:600;">${store}</span>
+            <div class="mini-progress-bg">
+              <div class="mini-progress-fill" style="width: ${storePct}%;"></div>
+            </div>
+            <span style="font-weight:700; color: var(--primary-800); min-width: 35px; text-align: right;">${storePct}%</span>
+          </div>
+        `;
+      }).join("");
+
+      // Category Badges
+      const categories = ["VMD", "물류", "인력", "시스템", "예산"];
+      categoryBadgesContainer.innerHTML = categories.map(cat => {
+        const catItems = state.checklist.filter(item => item.category === cat);
+        const catDone = catItems.filter(item => item.completed).length;
+        return `
+          <div class="cat-badge-card">
+            <div class="cat-badge-name">${cat}</div>
+            <div class="cat-badge-val">${catDone}/${catItems.length}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ==========================================
+       6. RENDER CHECKLIST ENGINE
+       ========================================== */
+    function renderChecklist() {
+      const query = searchInput.value.trim().toLowerCase();
+      const statusFilter = filterStatus.value;
+      const storeFilter = filterStore.value;
+      const catFilter = filterCategory.value;
+
+      const filtered = state.checklist.filter(item => {
+        // Status
+        if (statusFilter === "TODO" && item.completed) return false;
+        if (statusFilter === "DONE" && !item.completed) return false;
+
+        // Store
+        if (storeFilter !== "ALL" && item.store !== storeFilter && item.store !== "공통") return false;
+
+        // Category
+        if (catFilter !== "ALL" && item.category !== catFilter) return false;
+
+        // Keyword Search
+        if (query) {
+          const matchTitle = item.title.toLowerCase().includes(query);
+          const matchDesc = item.desc.toLowerCase().includes(query);
+          const matchAssignee = item.assignee.toLowerCase().includes(query);
+          if (!matchTitle && !matchDesc && !matchAssignee) return false;
+        }
+
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        checklistContainer.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-folder-open"></i>
+            <div>조건에 일치하는 점검 항목이 없습니다.</div>
+          </div>
+        `;
+        return;
+      }
+
+      // Today Date string for due-date calculations
+      const todayStr = "2026-08-20"; // Baseline reference date for PRD context
+
+      checklistContainer.innerHTML = filtered.map(item => {
+        // Calculate due date status badge
+        let dueClass = "badge-due";
+        let dueLabel = `마감일: ${item.dueDate}`;
+        if (item.completed) {
+          dueClass = "badge-due done";
+          dueLabel = "완료됨";
+        } else if (item.dueDate < todayStr) {
+          dueClass = "badge-due delayed";
+          dueLabel = `지연 (${item.dueDate})`;
+        } else if (item.dueDate === "2026-08-21" || item.dueDate === "2026-08-22") {
+          dueClass = "badge-due imminent";
+          dueLabel = `임박 (${item.dueDate})`;
+        }
+
+        return `
+          <div class="check-card ${item.completed ? 'completed' : ''}" data-id="${item.id}">
+            <div class="check-card-header">
+              <div class="custom-checkbox" onclick="toggleCheck('${item.id}')">
+                ${item.completed ? '<i class="fa-solid fa-check" style="font-size: 0.8rem;"></i>' : ''}
+              </div>
+              <div class="check-card-body">
+                <div class="card-title-row">
+                  <span class="badge badge-store">${item.store}</span>
+                  <span class="badge badge-cat">${item.category}</span>
+                  <span class="badge ${dueClass}">${dueLabel}</span>
+                  <span class="card-title">${item.title}</span>
+                </div>
+                <div class="card-desc">${item.desc}</div>
+                <div class="card-meta">
+                  <span class="assignee-tag"><i class="fa-solid fa-user-gear"></i> ${item.assignee}</span>
+                </div>
+                
+                <!-- Note Input -->
+                <div class="card-note-box">
+                  <i class="fa-regular fa-comment-dots" style="color: var(--text-light); font-size: 0.85rem;"></i>
+                  <input type="text" class="card-note-input" placeholder="현장 메모 입력 (입력 시 자동 저장)"
+                    value="${escapeHtml(item.note || '')}"
+                    onchange="updateNote('${item.id}', this.value)">
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleCheck(id) {
+      const item = state.checklist.find(i => i.id === id);
+      if (item) {
+        item.completed = !item.completed;
+        saveState();
+      }
+    }
+
+    function updateNote(id, val) {
+      const item = state.checklist.find(i => i.id === id);
+      if (item) {
+        item.note = val;
+        saveState();
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    /* ==========================================
+       7. RENDER DISCOUNT SIMULATOR
+       ========================================== */
+    function renderSimulator() {
+      // SKU Grid
+      skuGridContainer.innerHTML = SKU_MASTER.map(sku => {
+        const qty = state.cart[sku.id] || 0;
+        return `
+          <div class="sku-card">
+            <span class="sku-tag">${sku.category}</span>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.5rem;">${sku.id}</div>
+              <div class="sku-name">${sku.name}</div>
+              <div class="sku-price">${sku.price.toLocaleString()} 원</div>
+            </div>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty('${sku.id}', -1)">-</button>
+              <input type="number" class="qty-val" value="${qty}" min="0" onchange="setQty('${sku.id}', this.value)">
+              <button class="qty-btn" onclick="changeQty('${sku.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Calculate totals
+      let totalQty = 0;
+      let originalTotal = 0;
+
+      SKU_MASTER.forEach(sku => {
+        const qty = state.cart[sku.id] || 0;
+        totalQty += qty;
+        originalTotal += sku.price * qty;
+      });
+
+      // Discount Logic: totalQty >= 2 -> 10%
+      const isEligible = totalQty >= 2;
+      const discount = isEligible ? Math.round(originalTotal * 0.1) : 0;
+      const finalPrice = originalTotal - discount;
+
+      summaryTotalQty.innerText = `${totalQty} 개`;
+      summaryOriginalPrice.innerText = `${originalTotal.toLocaleString()} 원`;
+      summaryDiscountPrice.innerText = `-${discount.toLocaleString()} 원`;
+      summaryFinalPrice.innerText = `${finalPrice.toLocaleString()} 원`;
+
+      if (totalQty === 1) {
+        promoAlertContainer.innerHTML = `
+          <div class="promo-alert-box">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span><strong>1개 더 담으시면</strong> 10% 다다익선 할인 혜택이 즉시 적용됩니다!</span>
+          </div>
+        `;
+      } else if (isEligible) {
+        promoAlertContainer.innerHTML = `
+          <div class="promo-applied-box">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>🎉 10% 다다익선 프로모션 할인이 적용되었습니다!</span>
+          </div>
+        `;
+      } else {
+        promoAlertContainer.innerHTML = ``;
+      }
+    }
+
+    function changeQty(skuId, delta) {
+      const current = state.cart[skuId] || 0;
+      const updated = Math.max(0, current + delta);
+      state.cart[skuId] = updated;
+      saveState();
+    }
+
+    function setQty(skuId, val) {
+      const parsed = parseInt(val, 10);
+      state.cart[skuId] = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      saveState();
+    }
+
+    /* ==========================================
+       8. RENDER FAQ ACCORDION
+       ========================================== */
+    function renderFAQ() {
+      faqContainer.innerHTML = FAQ_DATA.map((item, idx) => `
+        <div class="faq-item" id="faq-${idx}">
+          <div class="faq-question" onclick="toggleFaq(${idx})">
+            <span>${item.q}</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleFaq(idx) {
+      const el = document.getElementById(`faq-${idx}`);
+      if (el) {
+        el.classList.toggle("open");
+      }
+    }
+
+    /* ==========================================
+       9. EVENT LISTENERS & NAVIGATION
+       ========================================== */
+    function renderAll() {
+      renderKPI();
+      renderChecklist();
+      renderSimulator();
+    }
+
+    function initEvents() {
+      // Tab Switching
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+
+          btn.classList.add("active");
+          const tabId = btn.getAttribute("data-tab");
+          document.getElementById(tabId).classList.add("active");
+        });
+      });
+
+      // Filters
+      searchInput.addEventListener("input", renderChecklist);
+      filterStatus.addEventListener("change", renderChecklist);
+      filterStore.addEventListener("change", renderChecklist);
+      filterCategory.addEventListener("change", renderChecklist);
+
+      // Print Report
+      document.getElementById("btnPrint").addEventListener("click", () => {
+        document.getElementById("printDate").innerText = new Date().toLocaleDateString("ko-KR");
+        window.print();
+      });
+
+      // Cart Reset
+      document.getElementById("btnResetCart").addEventListener("click", () => {
+        SKU_MASTER.forEach(sku => {
+          state.cart[sku.id] = 0;
+        });
+        saveState();
+      });
+
+      // Reset Modal
+      const resetModal = document.getElementById("resetModal");
+      document.getElementById("btnResetModal").addEventListener("click", () => {
+        resetModal.classList.add("active");
+      });
+
+      document.getElementById("btnCancelReset").addEventListener("click", () => {
+        resetModal.classList.remove("active");
+      });
+
+      document.getElementById("btnConfirmReset").addEventListener("click", () => {
+        initDefaultState();
+        resetModal.classList.remove("active");
+      });
+    }
+
+    /* ==========================================
+       10. APP INITIALIZATION
+       ========================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderFAQ();
+      updateCountdown();
+      initEvents();
+    });
+  </script>
+</body>
+</html>
